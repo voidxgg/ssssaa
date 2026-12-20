@@ -1,0 +1,46 @@
+name: Build SoulBound
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build plugin jar
+        run: mvn -B package
+
+      - name: Zip resource pack
+        run: cd resourcepack && zip -r ../SoulBound-ResourcePack-1.0.0.zip . && cd ..
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoulBound-1.0.0
+          path: |
+            target/SoulBound-*.jar
+            SoulBound-ResourcePack-*.zip
+
+      # Push a tag like v1.0.0 to publish a GitHub Release with both files attached.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/SoulBound-*.jar
+            SoulBound-ResourcePack-*.zip
