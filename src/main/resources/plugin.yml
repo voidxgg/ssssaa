@@ -1,0 +1,22 @@
+name: Soulbound
+version: '1.0.0'
+main: dev.soulbound.Soulbound
+api-version: '26.3'
+prefix: SoulBound
+authors: [tf.void]
+description: "SoulBound - 26 awakened powers (A-Z) forged from player heads, with ultimates, custom blades and VFX. Created by tf.void (Discord)."
+commands:
+  soulbound:
+    description: SoulBound command (player tools + admin tools)
+    usage: /soulbound help
+    aliases: [sb]
+  awaken:
+    description: Start or stop the server-wide Awakening (operators only)
+    usage: /awaken [off]
+  powers:
+    description: Show your power and the blade recipe
+    usage: /powers [forge]
+permissions:
+  soulbound.admin:
+    description: Access to all /soulbound admin commands and /awaken
+    default: op

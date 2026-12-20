@@ -1,0 +1,113 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                    SoulBound  ·  config.yml                  ║
+# ║                         v1.0.0  ·  by tf.void                ║
+# ╚══════════════════════════════════════════════════════════════╝
+#
+# Apply changes with  /soulbound reload  (no restart needed).
+# Delete this file and restart to regenerate a fresh copy of the defaults.
+# Questions or bugs?  Discord: tf.void
+
+
+# ─────────────────────────────────────────────────────────────────
+#  AWAKENING
+# ─────────────────────────────────────────────────────────────────
+
+# Seconds between /awaken (or joining while the Awakening is active) and the
+# Awakening GUI opening for a player who has no power yet.
+awaken-delay-seconds: 60
+
+# Re-open the Awakening GUI if a player closes it without picking a card.
+force-reopen-gui: true
+
+
+# ─────────────────────────────────────────────────────────────────
+#  GAMEPLAY
+# ─────────────────────────────────────────────────────────────────
+
+# true  = abilities damage every mob (passive and hostile).
+# false = abilities only damage players and hostile mobs.
+affect-all-mobs: true
+
+# Player heads: every player drops their own head when they die (no limit).
+# Heads are needed to forge a blade.
+heads:
+  # true  = only when another player kills them.
+  # false = on every death.
+  pvp-only: true
+
+
+# ─────────────────────────────────────────────────────────────────
+#  BALANCE
+# ─────────────────────────────────────────────────────────────────
+# 1.0 = the values written in the powers (see POWERS.md).
+# Everybody gets the same flat balance - there are no tiers.
+
+balance:
+  damage: 1.0        # multiplies all ability damage
+  duration: 1.0      # multiplies how long effects and ability phases last
+  range: 1.0         # multiplies ability reach and radius
+  # While an ultimate is active, one swing plus every bonus hit, volley or minion strike it triggers
+  # (one "burst") never deals more than this many HP (2 HP = 1 heart) to a player in full iron armour
+  # or better. 9.0 = two bursts can never kill a full-health player in full Protection IV diamond.
+  # 0 = off. Normal abilities and lighter-armoured targets are never affected.
+  ultimate-hit-cap: 9.0
+
+# Multiplies the cooldown of NORMAL abilities (base: 45 s - 1 min 30 s).
+#   0.5 = half the cooldown, 2.0 = double.
+cooldown-multiplier: 1.0
+
+# Multiplies the cooldown of ULTIMATES (base: 16 - 20 min).
+ultimate-cooldown-multiplier: 1.0
+
+# Every ultimate is clamped between these two lengths (in seconds),
+# whatever its own base duration is.
+ultimate-min-seconds: 60
+ultimate-max-seconds: 300
+
+
+# ─────────────────────────────────────────────────────────────────
+#  SWORD SLASH EFFECTS
+# ─────────────────────────────────────────────────────────────────
+# A small vanilla sword-sweep, shown only to the blade user, only while their
+# ULTIMATE is active, when they swing or hit. Never shown for digging blocks.
+
+slash:
+  enabled: true      # false = no slash effects
+  all-swords: false  # true = also show them for ordinary vanilla swords
+  size: 1.0          # multiplies the size of the slash
+
+# ─────────────────────────────────────────────────────────────────
+#  SOUNDS
+# ─────────────────────────────────────────────────────────────────
+
+# true  = play the soulbound:* sounds from the resource pack.
+# false = use the vanilla Minecraft sounds instead.
+custom-sounds: true
+
+
+# ─────────────────────────────────────────────────────────────────
+#  RESOURCE PACK
+# ─────────────────────────────────────────────────────────────────
+# SoulBound needs its resource pack for the custom blades, HUD icons and VFX.
+# Host SoulBound-ResourcePack-1.0.0.zip somewhere with a DIRECT download link
+# and paste it here, and the plugin sends it to every player on join.
+# Leave the url empty if you already set it in server.properties or players
+# install the pack by hand.
+
+resource-pack:
+  url: ""            # direct download link to the .zip
+  sha1: ""           # SHA-1 of the .zip (recommended, lets clients cache it)
+
+
+# ─────────────────────────────────────────────────────────────────
+#  ULTIMATE ATMOSPHERE  (optional - everything is OFF by default)
+# ─────────────────────────────────────────────────────────────────
+# Ultimates never change the time of day. These two optional extras are
+# disabled out of the box. Do NOT delete this section: the plugin treats
+# missing keys as "on".
+
+sky:
+  enabled: false           # allow the rain effect below
+  rain: false              # players see rain while an ultimate is active (needs enabled: true)
+  overlay: false           # tint the screen with the ultimate's colour
+  overlay-strength: "off"  # off | light | medium | strong
